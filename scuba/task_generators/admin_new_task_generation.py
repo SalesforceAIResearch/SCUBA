@@ -286,19 +286,28 @@ if __name__ == "__main__":
         "value_set_name": "Ingredients",
         "comma_separated_values": "sugar, butter, milk"
     }
-    ground_truth_dict1 = instance_dict1
+    ground_truth_dict1 = {
+        **instance_dict1,
+        "comma_separated_values": "butter, milk, sugar"
+    }
 
     instance_dict2 = {
         "value_set_name": "annotators",
         "comma_separated_values": "michael, fabri, caitlyn"
     }
-    ground_truth_dict2 = instance_dict2
+    ground_truth_dict2 = {
+        **instance_dict2,
+        "comma_separated_values": "caitlyn, fabri, michael"
+    }
 
     instance_dict3 = {
         "value_set_name": "projects",
         "comma_separated_values": "webagent, mm-rag, human vs. syntheic"
     }
-    ground_truth_dict3 = instance_dict3
+    ground_truth_dict3 = {
+        **instance_dict3,
+        "comma_separated_values": "human vs. syntheic, mm-rag, webagent"
+    }
 
     create_task_instance(query_template_name, "001", category, subcategory,
                          instance_dict1, ground_truth_dict1, difficulty,
@@ -313,12 +322,18 @@ if __name__ == "__main__":
         "value_set_name": "RocketLaunchPhases",
         "comma_separated_values": "Pre-Launch Checks, Countdown, Ignition, Lift-Off, Max Q, Stage Separation, Orbit Insertion, Payload Deployment, Re-Entry, Landing"
     }
-    ground_truth_dict4 = instance_dict4
+    ground_truth_dict4 = {
+        **instance_dict4,
+        "comma_separated_values": "Countdown, Ignition, Landing, Lift-Off, Max Q, Orbit Insertion, Payload Deployment, Pre-Launch Checks, Re-Entry, Stage Separation"
+    }
     instance_dict5 = {
         "value_set_name": "CustomerSatisfactionLevel",
         "comma_separated_values": "Very Satisfied, Satisfied, Neutral, Unsatisfied, Very Unsatisfied, Not Applicable"
     }
-    ground_truth_dict5 = instance_dict5
+    ground_truth_dict5 = {
+        **instance_dict5,
+        "comma_separated_values": "Neutral, Not Applicable, Satisfied, Unsatisfied, Very Satisfied, Very Unsatisfied"
+    }
     create_task_instance(query_template_name, "004", category, subcategory,
                          instance_dict4, ground_truth_dict4, difficulty,
                          in_domain=False, has_annotation=False)
@@ -370,7 +385,7 @@ if __name__ == "__main__":
     }
     ground_truth_dict4 = {
         "minimumPasswordLength": "15",
-        "expiration": "ThreeMonths",
+        "expiration": "NinetyDays",
         "historyRestriction": "5",
     }
     create_task_instance(query_template_name, "004", category, subcategory,

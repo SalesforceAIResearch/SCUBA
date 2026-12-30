@@ -5653,7 +5653,7 @@
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "value_set_name": "Ingredients",
-            "comma_separated_values": "sugar, butter, milk"
+            "comma_separated_values": "butter, milk, sugar"
         },
         "difficulty": "easy",
         "query_template_name": "create_global_value_set",
@@ -5685,7 +5685,7 @@
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "value_set_name": "annotators",
-            "comma_separated_values": "michael, fabri, caitlyn"
+            "comma_separated_values": "caitlyn, fabri, michael"
         },
         "difficulty": "easy",
         "query_template_name": "create_global_value_set",
@@ -5717,7 +5717,7 @@
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "value_set_name": "projects",
-            "comma_separated_values": "webagent, mm-rag, human vs. syntheic"
+            "comma_separated_values": "human vs. syntheic, mm-rag, webagent"
         },
         "difficulty": "easy",
         "query_template_name": "create_global_value_set",
@@ -5749,7 +5749,7 @@
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "value_set_name": "RocketLaunchPhases",
-            "comma_separated_values": "Pre-Launch Checks, Countdown, Ignition, Lift-Off, Max Q, Stage Separation, Orbit Insertion, Payload Deployment, Re-Entry, Landing"
+            "comma_separated_values": "Countdown, Ignition, Landing, Lift-Off, Max Q, Orbit Insertion, Payload Deployment, Pre-Launch Checks, Re-Entry, Stage Separation"
         },
         "difficulty": "easy",
         "query_template_name": "create_global_value_set",
@@ -5781,7 +5781,7 @@
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "value_set_name": "CustomerSatisfactionLevel",
-            "comma_separated_values": "Very Satisfied, Satisfied, Neutral, Unsatisfied, Very Unsatisfied, Not Applicable"
+            "comma_separated_values": "Neutral, Not Applicable, Satisfied, Unsatisfied, Very Satisfied, Very Unsatisfied"
         },
         "difficulty": "easy",
         "query_template_name": "create_global_value_set",
@@ -5906,7 +5906,7 @@
         "human_review_comment": "rewrite",
         "ground_truth_dict": {
             "minimumPasswordLength": "15",
-            "expiration": "ThreeMonths",
+            "expiration": "NinetyDays",
             "historyRestriction": "5"
         },
         "difficulty": "easy",
@@ -9320,7 +9320,7 @@
             "campaign_type": "Email",
             "start_date": 1,
             "budget_amount": 9000,
-            "expected_revenue": 39500,
+            "expected_revenue": 37500,
             "leads": [
                 "Priya Sharma",
                 "Lucas Chen",
@@ -10171,7 +10171,7 @@
         "query": "Looking at the VoiceCallTranscript record between Monique Dubois and Olga Sokolova, which product does Monique propose to address testing and optimization of configurations in a virtual environment? Provide the precise product name only.",
         "human_review_comment": "accept",
         "ground_truth_dict": {
-            "answer": "UnitySim"
+            "answer": "UnitySim Essentials"
         },
         "difficulty": "easy",
         "query_template_name": "qa_sales_003",
@@ -11890,7 +11890,7 @@
             "record_type": "WorkOrder",
             "milestones": [
                 {
-                    "milestoneName": "Escalate Case",
+                    "milestoneName": "Escalate case",
                     "criteria": [
                         [
                             "WorkOrder.TotalPrice",
