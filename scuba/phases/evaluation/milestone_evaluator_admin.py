@@ -668,7 +668,9 @@ class MilestoneEvaluator(BasePhase):
                 instances = [instances]
             for instance in instances:
                 if 'fieldInstance' in instance and 'visibilityRule' in instance['fieldInstance']:
-                    rule = instance['fieldInstance']['visibilityRule']['criteria']
+                    # Several criteria parse to a list, and none of them alone is the requested rule.
+                    criteria = instance['fieldInstance']['visibilityRule'].get('criteria')
+                    rule = dict(criteria) if isinstance(criteria, dict) else {}
                     rule['rule_field'] = instance['fieldInstance']['fieldItem']
                     observed_visibility_rules.append(rule)
         rule_field = None
@@ -688,17 +690,17 @@ class MilestoneEvaluator(BasePhase):
             },
             {
                 'milestone': f'Use correct field for visibility rule',
-                'is_success': rule_field is not None and rule_field['leftValue'] == params.field_2,
+                'is_success': rule_field is not None and rule_field.get('leftValue') == params.field_2,
                 'weight': 0.2,
             },
             {
                 'milestone': f'Use correct operator for visibility rule',
-                'is_success': rule_field is not None and rule_field['operator'] == params.operator,
+                'is_success': rule_field is not None and rule_field.get('operator') == params.operator,
                 'weight': 0.2
             },
             {
                 'milestone': f'Use correct value for visibility rule',
-                'is_success': rule_field is not None and rule_field['rightValue'] == params.value,
+                'is_success': rule_field is not None and rule_field.get('rightValue') == params.value,
                 'weight': 0.2,
             }
         ]
@@ -722,12 +724,14 @@ class MilestoneEvaluator(BasePhase):
         field_permissions = muting_permission_set_metadata[0].get('fieldPermissions', []) if muting_permission_set_metadata else []
         if type(field_permissions) == dict:
             field_permissions = [field_permissions]
-        field_permissions_match = True
-        for perm in field_permissions:
-            for key, value in perm.items():
-                if perm['field'] == params.field and key == params.field_permission_type1:
-                    if value == 'false':
-                        field_permissions_match = False
+        # Metadata names a field as 'Object.Field'. Salesforce can mute edit access together with read access.
+        required = set(params.field_permission_type1.split(', '))
+        allowed = required | {'editable'} if 'readable' in required else required
+        field_permissions_match = any(
+            perm['field'] == f'{params.object}.{params.field}'
+            and required <= {key for key, value in perm.items() if value == 'true'} <= allowed
+            for perm in field_permissions
+        )
 
         milestones = [
             {

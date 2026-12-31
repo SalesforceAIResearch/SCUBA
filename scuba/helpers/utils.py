@@ -81,7 +81,8 @@ def normalize_answer(s):
     return white_space_fix(remove_articles(handle_punc(lower(replace_underscore(s))))).strip()
 
 def convert_type_to_folder_name(type_name: str):
-    if type_name in ['PermissionSetGroup', 'PermissionSet']:
+    # The sf CLI writes these folders in lower case, which matters on case-sensitive file systems.
+    if type_name in ['PermissionSetGroup', 'PermissionSet', 'MutingPermissionSet', 'FlexiPage']:
         return type_name.lower() + 's'
     if type_name == 'Settings':
         return 'settings'
