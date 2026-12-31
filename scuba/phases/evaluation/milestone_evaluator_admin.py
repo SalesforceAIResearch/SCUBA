@@ -418,15 +418,15 @@ class MilestoneEvaluator(BasePhase):
             }
         ]
 
-        target_filters = [(params.key1, params.operator1, params.value1), (params.key2, params.operator2, params.value2)]
+        def without_object(field):
+            prefix = params.object_name.lower() + '.'
+            return field[len(prefix):] if field.lower().startswith(prefix) else field
+
+        target_filters = [(without_object(params.key1), params.operator1, params.value1), (without_object(params.key2), params.operator2, params.value2)]
         observed_filters = list_metadata[0].get('filters', []) if list_metadata else []
         if type(observed_filters) == dict:
             observed_filters = [observed_filters]
-        observed_filters_formatted = [(f.get('field'), f.get('operation'), f.get('value')) for f in observed_filters]
-        for i, filter in enumerate(observed_filters_formatted):
-            if filter[0].lower().startswith(params.object_name.lower()+'.'):
-                new_field = filter[0][len(params.object_name.lower())+1:]
-                observed_filters_formatted[i] = (new_field, filter[1], filter[2])
+        observed_filters_formatted = [(without_object(f.get('field')), f.get('operation'), f.get('value')) for f in observed_filters]
         per_filter_weight = 0.5 / len(target_filters)
 
         for target_filter in target_filters:

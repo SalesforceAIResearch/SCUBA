@@ -288,7 +288,7 @@ class MilestoneEvaluator(BasePhase):
         business_process_exists = len(business_process_data) > 0
         sales_processes = business_process_data[0].metadata['BusinessProcess']['values'] if business_process_exists else []
         observed_sales_process_names = set([unquote(item['fullName']) for item in sales_processes])
-        actual_sales_process_names = set(params.comma_separated_stages_list.split(', '))
+        actual_sales_process_names = set([unquote(stage) for stage in params.comma_separated_stages_list.split(', ')])
         overlapping = actual_sales_process_names.intersection(observed_sales_process_names)
         extra = observed_sales_process_names.difference(actual_sales_process_names)
         milestones = [

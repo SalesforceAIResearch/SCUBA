@@ -110,7 +110,7 @@
             "types_and_members": {
                 "CustomObject": ["Opportunity"]
             },
-            "filepath": "businessProcesses/{sales_process_name.replace(' ', '_')}.businessProcess-meta.xml"
+            "filepath": "businessProcesses/{sales_process_name}.businessProcess-meta.xml"
         }
     }
   ],
