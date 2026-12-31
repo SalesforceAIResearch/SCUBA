@@ -84,8 +84,10 @@ class MilestoneEvaluator(BasePhase):
         piclist_exists = len(piclist_info) > 0
         picklist_metadata = piclist_info[0].metadata['StandardValueSet'] if piclist_exists else {}
 
-        picklist_values = [item['fullName'] for item in picklist_metadata.get('standardValue', [])]
-        default_value = [item['fullName'] for item in picklist_metadata.get('standardValue', []) if item['default'] == 'true']
+        # A rename that names no API name changes the label, which is what the user sees.
+        value_key = 'label' if kwargs.get('compare_labels') else 'fullName'
+        picklist_values = [item[value_key] for item in picklist_metadata.get('standardValue', [])]
+        default_value = [item[value_key] for item in picklist_metadata.get('standardValue', []) if item['default'] == 'true']
         default_value = default_value[0] if len(default_value) > 0 else None
         milestones = [
             {

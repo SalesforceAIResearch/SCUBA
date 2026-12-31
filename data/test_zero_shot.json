@@ -3349,7 +3349,7 @@
         "subcategory": "Data Model",
         "task_id": "admin_018_001",
         "query_templated": "Create a custom object named Favorite. Then create a Lookup Relationship with Contact object. It should only be visible to System Administrator, Solution Manager profiles.",
-        "query": "Go ahead and create a custom object called Favorite, hook it to Contact object with a Lookup Relationship, and lock down access so only the System Administrator and Solution Manager profiles can see it.",
+        "query": "Go ahead and create a custom object called Favorite, hook it to Contact object with a Lookup Relationship named Contact, and set the lookup field's field-level security so that it is visible only to the System Administrator and Solution Manager profiles.",
         "human_review_comment": "rewrite",
         "ground_truth_dict": {
             "object_name": "Favorite",
@@ -3389,12 +3389,12 @@
         "subcategory": "Data Model",
         "task_id": "admin_018_002",
         "query_templated": "Create a custom object named ToughToClose. Then create a Lookup Relationship with Opportunity object. It should only be visible to Customer Portal User, Standard User profiles.",
-        "query": "Build a custom object named ToughToClose. Add a Lookup relationship pointing to Opportunity. Limit object visibility to just the Customer Portal User and Standard User profiles.",
+        "query": "Build a custom object named ToughToClose. Add a Lookup relationship named Opportunity pointing to Opportunity. In the lookup field's field-level security, make the field visible to just the Contract Manager and Standard User profiles.",
         "human_review_comment": "rewrite lookup",
         "ground_truth_dict": {
             "object_name": "ToughToClose",
             "related_object": "Opportunity",
-            "comma_separated_profile_list": "Customer Portal User, Standard"
+            "comma_separated_profile_list": "ContractManager, Standard"
         },
         "difficulty": "hard",
         "query_template_name": "create_custom_object_with_lookup",
@@ -3429,12 +3429,12 @@
         "subcategory": "Data Model",
         "task_id": "admin_018_003",
         "query_templated": "Create a custom object named ToughToClose. Then create a Lookup Relationship with Opportunity object. It should only be visible to Customer Portal User, Standard User profiles.",
-        "query": "We\u2019re tracking hard-to-win deals\u2014please create a custom object called ToughToClose, relate it to Opportunity using a Lookup, and make it viewable exclusively by the Customer Portal User and Standard User profiles.",
+        "query": "We\u2019re tracking hard-to-win deals\u2014please create a custom object called ToughToClose, relate it to Opportunity using a Lookup named Opportunity, and set the lookup field's field-level security so that it is visible exclusively to the Contract Manager and Standard User profiles.",
         "human_review_comment": "rewrite lookup",
         "ground_truth_dict": {
             "object_name": "ToughToClose",
             "related_object": "Opportunity",
-            "comma_separated_profile_list": "Customer Portal User, Standard"
+            "comma_separated_profile_list": "ContractManager, Standard"
         },
         "difficulty": "hard",
         "query_template_name": "create_custom_object_with_lookup",
@@ -3469,7 +3469,7 @@
         "subcategory": "Data Model",
         "task_id": "admin_018_004",
         "query_templated": "Create a custom object named Attention. Then create a Lookup Relationship with Case object. It should only be visible to Einstein Agent User, Standard Platform User profiles.",
-        "query": "Please provision a custom object titled Attention, attach a lookup relationship to Case object, and restrict availability so that only the Einstein Agent User and Standard Platform User profiles have access.",
+        "query": "Please provision a custom object titled Attention, attach a lookup relationship named Case to Case object, and set the lookup field's field-level security so that it is visible only to the Einstein Agent User and Standard Platform User profiles.",
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "object_name": "Attention",
@@ -5541,11 +5541,12 @@
         "subcategory": "Picklist Administration",
         "task_id": "admin_031_003",
         "query_templated": "Rename the picklist value from \"Closed - Not Converted\" to \"Closed - Incomplete\" for the Lead Object's Lead Status field. ",
-        "query": "Update the Lead Status picklist by renaming the value \"Closed - Not Converted\" to \"Closed - Incomplete.\"",
+        "query": "Update the Lead Status picklist by renaming the value \"Closed - Not Converted\" to \"Closed - Incomplete\".",
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "object_name": "Lead",
             "field_name": "Status",
+            "compare_labels": true,
             "comma_separated_values": "Open - Not Contacted, Working - Contacted, Closed - Converted, Closed - Incomplete",
             "default_value": "Open - Not Contacted"
         },
@@ -6236,8 +6237,8 @@
             "hierarchy": [
                 {
                     "role_name": "Customer Support, North America",
-                    "parent_role_name": null,
-                    "is_new": true
+                    "parent_role_name": "SVP, Customer Service & Support",
+                    "is_new": false
                 },
                 {
                     "role_name": "Customer Support, New York",
@@ -7105,10 +7106,10 @@
         "subcategory": "Account & Contacts",
         "task_id": "sales_001_003",
         "query_templated": "I just met Daniel Ortiz, the SVP of Partnerships from GreenTrail Logistics, and there's a potential to start a business with this company.. Help me to create an account for this company and the point of contact should be Emily Zhao, whose email is emily.zhao@greentrail.com",
-        "query": "Could you get GreenTrail Logistics set up in the CRM? I spoke with Daniel Ortiz (SVP of Partnerships) and there\u2019s real upside. Make Emily Zhao the main point of contact and record her email as emily.zhao@greentrail.com.",
+        "query": "Could you get Greentrail Logistics set up in the CRM? I spoke with Daniel Ortiz (SVP of Partnerships) and there\u2019s real upside. Make Emily Zhao the main point of contact and record her email as emily.zhao@greentrail.com.",
         "human_review_comment": "accept",
         "ground_truth_dict": {
-            "company_name": "GreenTrail Logistics",
+            "company_name": "Greentrail Logistics",
             "contact_name": "Emily Zhao",
             "phone_number": "",
             "email_address": "emily.zhao@greentrail.com"
@@ -7491,7 +7492,7 @@
         "subcategory": "Leads & Opportunities",
         "task_id": "sales_003_004",
         "query_templated": "Met an interesting prospect at the trade show yesterday - David Rodriguez from Pinnacle Systems. He mentioned they're evaluating new vendors for their upcoming expansion and seemed very engaged during our conversation.",
-        "query": "Met an interesting prospect at the trade show yesterday - David Rodriguez from Pinnacle Systems. He mentioned they're evaluating new vendors for their upcoming expansion and seemed very engaged during our conversation.",
+        "query": "Met an interesting prospect at the trade show yesterday - David Rodriguez from Pinnacle Systems. He mentioned they're evaluating new vendors for their upcoming expansion and seemed very engaged during our conversation. Please create a lead for him, with Lead Source set to Other and Rating set to Warm.",
         "human_review_comment": "reject; use the orginal",
         "ground_truth_dict": {
             "lead_name": "David Rodriguez",
@@ -8295,7 +8296,7 @@
         "subcategory": "CPQ",
         "task_id": "sales_007_004",
         "query_templated": "Create price books with the following details: I want to build custom price books for customers with different membership level. For silver members, the unit price for the product \"Organic Skincare Set\" is $100 and for the golden members, the unit price is $80.. Each price book should include the specified products with their respective unit prices.",
-        "query": "Set up member-tier price books: if it\u2019s for silver members, price the Organic Skincare Set at $100 per unit; if it\u2019s for golden members, set it to $80 per unit. Please include the specified product in each book with those unit prices.",
+        "query": "Set up two member-tier price books: in one named \"Silver Members\", price the Organic Skincare Set at $100 per unit; in one named \"Golden Members\", set it to $80 per unit. Please include the specified product in each book with those unit prices.",
         "human_review_comment": "accept",
         "ground_truth_dict": {
             "product_name": "Organic Skincare Set",
@@ -10226,12 +10227,13 @@
         "subcategory": "Case Management",
         "task_id": "service_001_001",
         "query_templated": "Create a queue with name \"Shoe Case Support\". Only send email to members under the distribution list \"support.shoe@papaltd.com\". Add the Object \"Customer\". Include \"Role: Customer Support, North America\" as the Member.",
-        "query": "Create a queue named \"Shoe Case Support.\" Limit notification emails so they go only to the \"support.shoe@papaltd.com\" distribution list. Add the Customer object, and add the role \"Customer Support, North America\" as a member.",
+        "query": "Create a queue with the label \"Footwear Case Support\" and the queue name \"Footwear_Case_Support\". Limit notification emails so they go only to the \"support.shoe@papaltd.com\" distribution list. Add the Customer object, and add the role \"Customer Support, North America\" as a member.",
         "human_review_comment": "tweak a bit",
         "ground_truth_dict": {
-            "queue_name": "shoe_case_support",
+            "queue_name": "Footwear_Case_Support",
             "group_type": "Customer",
             "email_address": "support.shoe@papaltd.com",
+            "send_email_to_members": false,
             "role_members": [
                 "Customer Support, North America"
             ]
@@ -11021,11 +11023,11 @@
         "subcategory": "Case Management",
         "task_id": "service_004_002",
         "query_templated": "The case with Subject 'Feature Request: Dark Mode Support' requires specialized database expertise that exceeds my current skill level. I need to change its status to pending and SLA Violation to Yes.",
-        "query": "The case with Subject 'Feature Request: Dark Mode Support' requires specialized database expertise that exceeds my current skill level. I need to change its status to pending and SLA Violation to Yes.",
+        "query": "The case with Subject 'Feature Request: Dark Mode Support' requires specialized database expertise that exceeds my current skill level. I need to change its status to escalated and SLA Violation to Yes.",
         "human_review_comment": "reject; use the original",
         "ground_truth_dict": {
             "case_subject": "Feature Request: Dark Mode Support",
-            "new_status": "Pending",
+            "new_status": "Escalated",
             "other_updates": {
                 "SLAViolation__c": "Yes"
             }
@@ -11766,7 +11768,7 @@
                     "milestoneName": "Escalate case",
                     "criteria": [
                         [
-                            "Contact.Email",
+                            "Case.ContactEmail",
                             "contains",
                             "salesforce"
                         ]
@@ -12183,7 +12185,9 @@
         "query": "A customer just called saying he can\u2019t get an order through for 35 units of CollabDesign Studio. Using the knowledge article, write a brief, customer-ready note that explains what\u2019s preventing the order.  Note: The knowledge article does exist, but you may need to switch between different list views to find it.",
         "human_review_comment": "accept",
         "ground_truth_dict": {
-            "answer": "Each order is limited to 25 units."
+            "answer": "Each order is limited to 25 units.",
+            "required_patterns": ["\\b(?:(?:limit(?:s|ed|ation|ations)?|max(?:imum)?|cap(?:s|ped)?|restrict(?:s|ed|ion|ions)?)|up to|no more than|at most)\\b[^.!?;\\d]{0,80}?(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))|(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))(?:[\\s-]*units?)?[^.!?;\\d]{0,30}?\\b(?:(?:limit(?:s|ed|ation|ations)?|max(?:imum)?|cap(?:s|ped)?|restrict(?:s|ed|ion|ions)?)|per order|at a time|at once|(?:each|one|single) order|at most|or less|or fewer)\\b|\\b(?:can|may|could)\\s+only\\s+(?:be\\s+)?\\w+\\s+(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))|\\b(?:can|may|could)\\s+(?:be\\s+)?\\w+\\s+only\\s+(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))|(?:n't|\\bnot|\\bcannot|\\bunable to)\\b[^.!?;\\d]{0,60}?\\b(?:more than|exceed|over|above)\\s+(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))|\\b(?:more than|exceeding|over|above)\\s+(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))[^.!?;\\d]{0,40}?(?:n't|\\bnot|\\bcannot|\\bblocked|\\brejected)\\b"],
+            "rejected_patterns": ["\\b(?:minimum|at least)\\b(?:(?!max)[^.!?;,\\d]){0,40}?(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))|(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))(?:(?!max)[^.!?;,\\d]){0,25}?\\bminimum\\b", "(?:\\b(?:no|not|without|never|no longer|not have)|n't(?:\\s+have)?)\\s+(?:(?:an?|the|any|(?:limit(?:s|ed|ation|ations)?|max(?:imum)?|cap(?:s|ped)?|restrict(?:s|ed|ion|ions)?)|of|at|to|is|set|units?|order|per)\\s+){0,6}(?<![\\d.,$-])(?:25|twenty[\\s-]five)(?![.,]?\\d)(?!\\s*(?:orders|per day|%))", "\\bno\\s+(?:\\w+\\s+){0,2}(?:limit(?:s|ed|ation|ations)?|max(?:imum)?|cap(?:s|ped)?|restrict(?:s|ed|ion|ions)?)\\b(?!\\s+(?:on|to)\\s+(?:the\\s+number\\s+of|how\\s+many)\\b)", "\\b(?:limit(?:s|ed|ation|ations)?|max(?:imum)?|cap(?:s|ped)?|restrict(?:s|ed|ion|ions)?)\\b[^.!?;,\\d]{0,30}?(?:n't|\\bnot|\\bno longer)\\s+(?:\\w+\\s+)?(?:appl(?:y|ies)|exists?|valid|in effect|enforced)\\b", "\\b(?:limit(?:s|ed|ation|ations)?|max(?:imum)?|cap(?:s|ped)?|restrict(?:s|ed|ion|ions)?)\\b[^.!?;\\d]{0,30}?\\b(?:has|have|was|were|is|are)\\s+(?:been\\s+)?(?:removed|lifted|waived|dropped)\\b"]
         },
         "difficulty": "medium",
         "query_template_name": "qa_service_001",

@@ -50,6 +50,8 @@ class MilestoneEvaluator(BasePhase):
             object_type_correct = len(object_types) > 0 and data['object_type_check'].records[0]['SobjectType'] == params.group_type
             empty_email = params.email_address == ""
             email_correct = data['queue_check'].records[0]['Email'] == params.email_address
+            if 'send_email_to_members' in kwargs:
+                email_correct = email_correct and str(data['queue_check'].records[0]['DoesSendEmailToMembers']).lower() == str(params.send_email_to_members).lower()
             member_list = [i['UserOrGroup.Name'] for i in data['member_check'].records]
             related_role_ids = [i['RelatedId'] for i in data['role_related_id'].records]
             member_list.extend([i['Name'] for i in data['role_check'].records if i['Id'] in related_role_ids])
