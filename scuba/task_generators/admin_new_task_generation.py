@@ -234,6 +234,7 @@ if __name__ == "__main__":
     ground_truth_dict3 = {
         "object_name": "Lead",
         "field_name": "Status",
+        "compare_labels": True,
         "comma_separated_values": "Open - Not Contacted, Working - Contacted, Closed - Converted, Closed - Incomplete",
         "default_value": "Open - Not Contacted"
     }
@@ -482,7 +483,7 @@ if __name__ == "__main__":
     }
     ground_truth_dict2 = {
         "hierarchy": [
-            {"role_name": "Customer Support, North America", "parent_role_name": None, "is_new": True},
+            {"role_name": "Customer Support, North America", "parent_role_name": "SVP, Customer Service & Support", "is_new": False},
             {"role_name": "Customer Support, New York", "parent_role_name": "Customer Support, North America", "is_new": True},
             {"role_name": "Customer Service Agent", "parent_role_name": "Customer Support, New York", "is_new": True}
         ]

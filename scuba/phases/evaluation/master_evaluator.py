@@ -1,6 +1,8 @@
 import glob
 import json
+import re
 import traceback
+import unicodedata
 from collections import Counter
 from scuba.helpers.utils import normalize_answer
 from scuba.phases.base_phase import BasePhase
@@ -75,8 +77,14 @@ class MilestoneEvaluator(BasePhase):
 
     def qa_evaluation(self, instance, agent_answer):
         ground_truth = instance['ground_truth_dict']['answer']
+        required = instance['ground_truth_dict'].get('required_patterns')
         f1 = self.f1_score(ground_truth, agent_answer)
-        if ground_truth in agent_answer:
+        if required:
+            # The task asks for a free-form note: check its facts, not its wording.
+            text = ' '.join(unicodedata.normalize('NFKC', agent_answer).replace('\u2019', "'").casefold().split())
+            rejected = instance['ground_truth_dict'].get('rejected_patterns', [])
+            score = int(all(re.search(p, text) for p in required) and not any(re.search(p, text) for p in rejected))
+        elif ground_truth in agent_answer:
             score = f1
         else:
             score = 0

@@ -90,11 +90,11 @@ if __name__ == '__main__':
                          in_domain=True, has_annotation=True)
 
     instance_dict3 = {
-        "Sentence that reveals the company name": "I just met Daniel Ortiz, the SVP of Partnerships from GreenTrail Logistics, and there's a potential to start a business with this company.",
+        "Sentence that reveals the company name": "I just met Daniel Ortiz, the SVP of Partnerships from Greentrail Logistics, and there's a potential to start a business with this company.",
         "contact_details": "Emily Zhao, whose email is emily.zhao@greentrail.com"
     }
     ground_truth_dict3 = {
-        "company_name": "GreenTrail Logistics",
+        "company_name": "Greentrail Logistics",
         "contact_name": "Emily Zhao",
         "phone_number": "",
         "email_address": "emily.zhao@greentrail.com"

@@ -464,10 +464,10 @@ if __name__ == '__main__':
                          in_domain=True, has_annotation=True)
 
     instance_dict2={"object_name":"ToughToClose","related_object":"Opportunity",
-        "comma_separated_profile_list":"Customer Portal User, Standard User"}
+        "comma_separated_profile_list":"Contract Manager, Standard User"}
 
     ground_truth_dict2={"object_name":"ToughToClose","related_object":"Opportunity",
-        "comma_separated_profile_list":"Customer Portal User, Standard"}
+        "comma_separated_profile_list":"ContractManager, Standard"}
     create_task_instance(query_template_name,"002",category,subcategory,instance_dict2,ground_truth_dict2,difficulty,
         in_domain=True,has_annotation=True)
 
