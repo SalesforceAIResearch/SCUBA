@@ -334,7 +334,7 @@ if __name__ == '__main__':
         "action": "tell me which product Monique is offering to Olga as a solution to the need of testing and optimizing the configurations in a virtual environment. Respond with the product name only"
     }
     ground_truth_dict5 = {
-        "answer": "UnitySim"
+        "answer": "UnitySim Essentials"
     }
     create_task_instance(query_template_name, "005", category, subcategory,
                          instance_dict5, ground_truth_dict5, difficulty,
